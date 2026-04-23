@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janamdin Ki Badhai Bhai! 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Cursor glow trail canvas -->
+  <canvas id="cursorCanvas"></canvas>
+
+  <!-- ==================== PAGE 1 — LANDING ==================== -->
+  <section id="page1" class="page active">
+    <!-- Ambient gold particles -->
+    <canvas id="particleCanvas"></canvas>
+    <div class="page-content landing-content">
+      <h1 class="elegant-title">Janamdin Ki Badhai Bhai! 🎂</h1>
+      <p class="subtitle">23 April — Tera Sabse Khas Din</p>
+      <button class="cta-btn gold-btn" onclick="goToPage(2)">
+        <span class="gold-btn-inner">YAADEIN DEKHO →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 2 — MEMORIES GALLERY ==================== -->
+  <section id="page2" class="page">
+    <!-- Confetti / Gold sparks for celebration -->
+    <canvas id="confettiCanvas"></canvas>
+    <div class="page-content gallery-content">
+      <h2 class="section-title">✨ Kuch Khaas Yaadein ✨</h2>
+      <p class="gallery-desc">Tere saath bitaye hue sabse behtareen pal...</p>
+
+      <div class="photo-gallery">
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/20250614_090227.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Bhai Ka Swag 😎</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/IMG_20250508_175853.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Yaadein ❤️</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/IMG_20250508_180310.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Best moments ✨</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/IMG_20250520_215735.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Hamesha Saath 🤞</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/IMG_20250524_173836.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Masti Time 🎉</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/IMG_20250603_183706.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Coolest Bhai 🔥</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/IMG_20250603_184342.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Unforgettable 💯</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><img src="photos/IMG_20250610_183134.jpg" alt="Memory" loading="lazy" /></div>
+          <div class="photo-caption">Dil Se Wahi ❤️</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><video src="photos/Snapchat-1437975562.mp4" autoplay loop muted playsinline></video></div>
+          <div class="photo-caption">Vibes 🎧</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><video src="photos/Snapchat-1947307316.mp4" autoplay loop muted playsinline></video></div>
+          <div class="photo-caption">Crazy times 😂</div>
+        </div>
+        <div class="gallery-item">
+          <div class="media-wrapper"><video src="photos/Snapchat-406306804.mp4" autoplay loop muted playsinline></video></div>
+          <div class="photo-caption">Hero Entry 🎬</div>
+        </div>
+      </div>
+
+      <button class="nav-btn" onclick="goToPage(3)">AAGE BADHO →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3 — COUNTDOWN & MILESTONES ==================== -->
+  <section id="page3" class="page">
+    <div class="page-content countdown-content">
+      <h2 class="section-title">⏳ Agle Janamdin Ka Intezaar</h2>
+      <div id="countdown" class="countdown-timer">
+        <div class="time-block"><span id="days">00</span><small>Din</small></div>
+        <div class="time-block"><span id="hours">00</span><small>Ghante</small></div>
+        <div class="time-block"><span id="minutes">00</span><small>Minute</small></div>
+        <div class="time-block"><span id="seconds">00</span><small>Second</small></div>
+      </div>
+      <div id="todayMsg" class="today-message" style="display:none;">
+        🎉 AAJ TERA DIN HAI! 🎉
+      </div>
+
+      <h2 class="section-title achievements-title">🏅 Bhai Ki Khaas Baatein</h2>
+      <div class="achievements-grid">
+        <div class="achievement-card" style="--delay:0">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="achievement-icon">🏆</span>
+              <p>Hamesha Saath Nibhane Wala</p>
+            </div>
+            <div class="card-back">
+              <p>Asli Heera 💎</p>
+            </div>
+          </div>
+        </div>
+        <div class="achievement-card" style="--delay:1">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="achievement-icon">🎯</span>
+              <p>Har Mehfil Ki Jaan</p>
+            </div>
+            <div class="card-back">
+              <p>Sabse Cool 😎</p>
+            </div>
+          </div>
+        </div>
+        <div class="achievement-card" style="--delay:2">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="achievement-icon">🔥</span>
+              <p>Zindagi Jeena Koi Tujhse Seekhe</p>
+            </div>
+            <div class="card-back">
+              <p>Bindaas 🔥</p>
+            </div>
+          </div>
+        </div>
+        <div class="achievement-card" style="--delay:3">
+          <div class="card-inner">
+            <div class="card-front">
+              <span class="achievement-icon">💪</span>
+              <p>Mera Sabse Bada Support</p>
+            </div>
+            <div class="card-back">
+              <p>Best Bhai ❤️</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="nav-btn" onclick="goToPage(4)">AAKHIRI MESSAGE →</button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 4 — FINAL WISH ==================== -->
+  <section id="page4" class="page">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="page-content final-content">
+      <div class="cake-emoji">🎂</div>
+      <h1 class="elegant-title gold-glow">Janamdin Ki Hardik Shubhkamnayein Bhai! 🎂</h1>
+      <p class="final-message">Bhagwan Ram ki kripa se naya saal teri life mein dher saari khushiyan aur safalta lekar
+        aaye. Hamesha haste reh aur aise hi tarakki karta reh. Jai Shree Ram! 🚩❤️</p>
+      <button class="cta-btn gold-btn replay-btn" onclick="goToPage(1)">
+        <span class="gold-btn-inner">WAAPAS JAO 🔁</span>
+      </button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+/* ============================================
+   BIRTHDAY WEBSITE — STYLE.CSS
+   Elegant / Diligent / Dark Gold Theme
+   ============================================ */
+
+:root {
+  --bg: #07090b;
+  --gold: #d4af37;
+  --gold-light: #f9e596;
+  --white: #eaeaea;
+  --dim: #a3a3a3;
+  --card-bg: rgba(20, 20, 22, 0.85);
+  --glow-gold: 0 0 20px rgba(212, 175, 55, 0.5);
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Montserrat', sans-serif;
+  --transition-page: 0.8s ease-in-out;
+}
+
+/* Base styles, reset, scrollbar */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--white);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#cursorCanvas { z-index: 10000; }
+
+.page {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: opacity var(--transition-page), visibility var(--transition-page);
+  z-index: 1;
+}
+.page.active { opacity: 1; visibility: visible; z-index: 2; }
+.page-content {
+  position: relative; z-index: 3; text-align: center; padding: 2rem; max-width: 900px; width: 100%;
+  max-height: 100vh; overflow-y: auto;
+}
+
+/* Titles */
+.elegant-title {
+  font-family: var(--font-heading); font-size: clamp(2.2rem, 5.5vw, 4rem); font-weight: 700;
+  color: var(--gold-light); letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  animation: elegantFadeIn 2.5s ease-out;
+}
+.subtitle {
+  font-family: var(--font-body); font-size: clamp(1rem, 2.5vw, 1.3rem); color: var(--gold);
+  letter-spacing: 0.25em; margin-top: 1.5rem; font-weight: 300; text-transform: uppercase;
+  animation: fadeInUp 1.5s 0.5s both;
+}
+
+/* Buttons */
+.gold-btn {
+  margin-top: 3rem; background: transparent; border: 1px solid var(--gold); padding: 0; cursor: pointer;
+  position: relative; overflow: hidden; border-radius: 3px;
+  animation: fadeInUp 1.5s 1s both; transition: all 0.4s;
+}
+.gold-btn-inner {
+  display: block; font-family: var(--font-body); font-size: 1rem; font-weight: 600; letter-spacing: 0.15em;
+  color: var(--gold-light); padding: 1.2rem 3rem; transition: all 0.4s;
+}
+.gold-btn:hover { background: rgba(212, 175, 55, 0.1); box-shadow: var(--glow-gold); }
+.gold-btn:hover .gold-btn-inner { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.8); }
+
+.nav-btn {
+  display: inline-block; margin-top: 3rem; font-family: var(--font-body); font-size: 0.9rem; font-weight: 500;
+  letter-spacing: 0.15em; color: var(--white); background: transparent; border: 1px solid var(--dim);
+  padding: 1rem 2.5rem; cursor: pointer; border-radius: 3px; transition: all 0.3s;
+}
+.nav-btn:hover { border-color: var(--gold); color: var(--gold-light); box-shadow: 0 0 15px rgba(212,175,55,0.3); }
+
+/* Gallery Page */
+.section-title {
+  font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 500;
+  color: var(--gold); text-shadow: var(--glow-gold); margin-bottom: 0.5rem;
+}
+.gallery-desc { font-size: 1.1rem; color: var(--dim); margin-bottom: 2rem; font-style: italic; }
+
+.photo-gallery {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;
+  margin-top: 1rem; padding: 1rem;
+}
+.gallery-item {
+  position: relative; border-radius: 4px; overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.3); box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: transform 0.4s, box-shadow 0.4s, border-color 0.4s;
+  background: var(--card-bg); display: flex; flex-direction: column;
+}
+.gallery-item:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: var(--gold); box-shadow: var(--glow-gold); z-index: 10;
+}
+.media-wrapper {
+  aspect-ratio: 4/5; overflow: hidden; width: 100%;
+}
+.media-wrapper img, .media-wrapper video {
+  width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s;
+}
+.gallery-item:hover .media-wrapper img, .gallery-item:hover .media-wrapper video { 
+  transform: scale(1.08); 
+}
+.photo-caption {
+  padding: 0.8rem 0.5rem; text-align: center;
+  font-family: var(--font-body); font-size: 0.95rem;
+  color: var(--gold-light); font-weight: 500;
+  background: rgba(10, 10, 10, 0.9);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Countdown */
+.countdown-content { padding-top: 2rem; }
+.countdown-timer { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 2rem 0; }
+.time-block {
+  background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 5px;
+  padding: 1.5rem; min-width: 90px; transition: transform 0.3s;
+}
+.time-block:hover { border-color: var(--gold); transform: translateY(-3px); }
+.time-block span { display: block; font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; color: var(--gold-light); }
+.time-block small { font-size: 0.8rem; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.5rem; display: block; }
+.today-message { font-family: var(--font-heading); font-size: 3rem; color: var(--gold); text-shadow: var(--glow-gold); animation: pulseGold 2s infinite alternate; margin-bottom: 2rem; }
+
+/* Achievements */
+.achievements-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.2rem; margin: 2rem auto; }
+.achievement-card { perspective: 800px; height: 140px; cursor: pointer; opacity: 0; animation: cardFlipIn 0.8s calc(var(--delay)*0.15s) forwards; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+.achievement-card:hover .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position: absolute; inset:0; backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; border-radius: 5px; border: 1px solid rgba(212,175,55,0.2); }
+.card-front { background: var(--card-bg); }
+.card-back { background: var(--bg); border-color: var(--gold); transform: rotateY(180deg); }
+.achievement-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+.card-front p { font-size: 0.95rem; color: var(--white); line-height: 1.4; font-weight: 500; }
+.card-back p { font-family: var(--font-heading); font-size: 1.15rem; color: var(--gold-light); font-weight: 700; letter-spacing: 1px; }
+
+/* Final Wish */
+.cake-emoji { font-size: 4rem; animation: gentleFloat 3s ease-in-out infinite; margin-bottom: 1.5rem; }
+.gold-glow { animation: pulseGold 2.5s infinite alternate; }
+.final-message { font-size: 1.2rem; line-height: 1.8; color: var(--white); max-width: 650px; margin: 2rem auto; font-style: italic; font-weight: 300; }
+
+/* Keyframes */
+@keyframes elegantFadeIn { from { opacity: 0; filter: blur(4px); transform: scale(0.98); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardFlipIn { from { opacity: 0; transform: rotateX(60deg); } to { opacity: 1; transform: rotateX(0deg); } }
+@keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulseGold { from { text-shadow: 0 0 10px rgba(212,175,55,0.4); } to { text-shadow: 0 0 25px rgba(212,175,55,0.8), 0 0 45px rgba(212,175,55,0.4); } }
+
+@media (max-width: 600px) {
+  .photo-gallery { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .time-block { padding: 1rem; min-width: 75px; }
+  .time-block span { font-size: 1.8rem; }
+  .elegant-title { font-size: 2rem; }
+}
